@@ -1,0 +1,50 @@
+[
+  {
+    "id_departement": 1,
+    "nom_departement": "Informatique",
+    "description_departement": "Département en charge des formations en génie logiciel, réseaux et systèmes d'information.",
+    "sigle_departement": "INFO",
+    "logo_departement": "https://cdn.example.com/logos/info.png",
+    "created_at": "2024-09-01T08:00:00.000Z"
+  },
+  {
+    "id_departement": 2,
+    "nom_departement": "Mathématiques",
+    "description_departement": "Département dédié aux mathématiques fondamentales et appliquées.",
+    "sigle_departement": "MATH",
+    "logo_departement": "https://cdn.example.com/logos/math.png",
+    "created_at": "2024-09-01T08:05:00.000Z"
+  },
+  {
+    "id_departement": 3,
+    "nom_departement": "Physique",
+    "description_departement": "Département de physique théorique et expérimentale.",
+    "sigle_departement": "PHY",
+    "logo_departement": null,
+    "created_at": "2024-09-02T10:30:00.000Z"
+  },
+  {
+    "id_departement": 4,
+    "nom_departement": "Génie Civil",
+    "description_departement": "Département spécialisé dans les infrastructures et la construction.",
+    "sigle_departement": "GC",
+    "logo_departement": "https://cdn.example.com/logos/gc.png",
+    "created_at": "2024-09-03T09:15:00.000Z"
+  },
+  {
+    "id_departement": 5,
+    "nom_departement": "Sciences Économiques et Gestion",
+    "description_departement": null,
+    "sigle_departement": "SEG",
+    "logo_departement": null,
+    "created_at": "2024-10-12T14:45:00.000Z"
+  },
+  {
+    "id_departement": 6,
+    "nom_departement": "Biologie",
+    "description_departement": "Département des sciences du vivant et de l'environnement.",
+    "sigle_departement": "BIO",
+    "logo_departement": "https://cdn.example.com/logos/bio.png",
+    "created_at": "2025-01-20T07:20:00.000Z"
+  }
+]
