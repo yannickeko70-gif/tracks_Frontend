@@ -1,13 +1,10 @@
 import { useEffect, useState } from 'react'
-import axios from 'axios'
-import DepartementList from '../components/students/DepartmentList'
+import DepartmentList from '../components/students/DepartmentList'
 import FiliereList from '../components/students/FiliereList'
 import type { Departement, Filiere } from '../models/academique'
-
-interface DonneesAcademiques {
-  departements: Departement[]
-  filieres: Filiere[]
-}
+import { listerDepartements } from '../services/departementService'
+import { filiereService } from '../services/academiqueServices'
+import { lireErreurApi } from '../services/api'
 
 // Ancien contenu de App.tsx : vue publique (cartes des départements + tableau des filières)
 export default function Accueil() {
@@ -15,22 +12,44 @@ export default function Accueil() {
   const [filieres, setFilieres] = useState<Filiere[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [loadingFilieres, setLoadingFilieres] = useState(true)
+  const [errorFilieres, setErrorFilieres] = useState<string | null>(null)
+
+   useEffect(() => {
+      const controleur = new AbortController()
+      listerDepartements(controleur.signal)
+        .then((data) => setDepartements(data))
+        .catch((err) => {
+          if (!controleur.signal.aborted) setError(lireErreurApi(err).message)
+        })
+        .finally(() => {
+          if (!controleur.signal.aborted) setLoading(false)
+        })
+  
+      return () => controleur.abort()
+    }, [])
+
 
   useEffect(() => {
-    axios
-      .get<DonneesAcademiques>('/data/academiques.json')
-      .then((res) => {
-        setDepartements(res.data.departements)
-        setFilieres(res.data.filieres)
+    const controleur = new AbortController()
+    filiereService
+      .lister(controleur.signal)
+      .then((data) => setFilieres(data))
+      .catch((err) => {
+        if (!controleur.signal.aborted) setErrorFilieres(lireErreurApi(err).message)
       })
-      .catch(() => setError('Impossible de charger les données académiques.'))
-      .finally(() => setLoading(false))
+      .finally(() => {
+        if (!controleur.signal.aborted) setLoadingFilieres(false)
+      })
+
+    return () => controleur.abort()
   }, [])
 
   return (
     <>
-        <DepartementList departements={departements} filieres={filieres} loading={loading} error={error} />
-        <FiliereList filieres={filieres} departements={departements} loading={loading} error={error} />
+      <DepartmentList departements={departements} filieres={filieres} loading={loading} error={error} />
+      <FiliereList filieres={filieres} loading={loadingFilieres} error={errorFilieres} />
     </>
   )
 }
+
